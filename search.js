@@ -1,4 +1,4 @@
-/* 영수증 품목 검색 — data/receipts.xlsx(또는 직접 연 엑셀)의 '품목내역' 시트를 읽어 필터링합니다. */
+/* 영수증 품목 검색 — 직접 연 엑셀(이 기기에 기억) 또는 data/receipts.xlsx의 '품목내역' 시트를 읽어 필터링합니다. */
 'use strict';
 
 const DATA_URL = 'data/receipts.xlsx';
@@ -189,8 +189,8 @@ async function loadDefault() {
   } catch (e) {
     console.warn(e);
     const status = $('#data-status');
-    status.textContent = '데이터 파일을 불러오지 못했어요. 엑셀 파일을 직접 선택해 주세요';
-    status.className = 'status-text err';
+    status.textContent = '[엑셀 파일 열기]로 영수증 엑셀을 열어 주세요';
+    status.className = 'status-text';
     apply();
   }
 }
