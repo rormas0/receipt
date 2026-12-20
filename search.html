@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>영수증 품목 검색</title>
+  <meta name="description" content="정리한 영수증 엑셀에서 품목을 검색합니다.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
+  <script src="search.js" defer></script>
+</head>
+<body class="search-page">
+  <header class="site-header">
+    <nav class="top-nav"><a href="./">영수증 변환</a><a href="search.html" aria-current="page">품목 검색</a></nav>
+    <h1>품목 검색</h1>
+    <p class="subtitle">정리한 영수증 엑셀에서 품목을 찾아 한 줄씩 보여 드려요.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-label="데이터">
+      <div class="data-row">
+        <span id="data-status" class="status-text" role="status">데이터를 불러오는 중…</span>
+        <input id="xlsx-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        <button id="open-btn" type="button" class="btn small">엑셀 파일 열기</button>
+      </div>
+      <p class="hint">직접 연 파일은 이 브라우저 안에서만 읽고, 어디에도 전송하거나 저장하지 않아요.</p>
+    </section>
+
+    <section class="card" aria-label="검색 조건">
+      <label class="search-box">
+        <span class="sr-only">품목명 검색</span>
+        <input id="q" type="search" placeholder="품목명 검색 (예: 빼빼로, 서울우유 2.3)" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="filters">
+        <label>카테고리
+          <select id="cat">
+            <option value="">전체</option>
+            <option>식비</option><option>생활용품</option><option>의료</option><option>기타</option>
+          </select>
+        </label>
+        <label>상호명
+          <select id="store"><option value="">전체</option></select>
+        </label>
+        <label>시작일 <input id="from" type="date"></label>
+        <label>종료일 <input id="to" type="date"></label>
+        <button id="reset-btn" type="button" class="btn ghost small">필터 초기화</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="검색 결과">
+      <p id="summary" class="summary" role="status"></p>
+      <p id="price-change" class="price-change" hidden></p>
+      <div class="table-wrap result-wrap">
+        <table class="result-table" id="result-table">
+          <thead>
+            <tr>
+              <th data-key="date" class="sticky">날짜</th>
+              <th data-key="store">상호명</th>
+              <th data-key="name">구매물품</th>
+              <th data-key="spec">규격</th>
+              <th data-key="cat">카테고리</th>
+              <th data-key="price" class="num">단가</th>
+              <th data-key="qty" class="num">수량</th>
+              <th data-key="disc" class="num">할인</th>
+              <th data-key="amount" class="num">금액</th>
+            </tr>
+          </thead>
+          <tbody id="result-body"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>일치하는 품목이 없어요</p>
+      <button id="more-btn" type="button" class="btn ghost" hidden>더 보기</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>줄을 누르면 영수증ID, 시간, 원본파일명, 비고를 볼 수 있어요.</p>
+  </footer>
+</body>
+</html>
