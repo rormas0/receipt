@@ -317,3 +317,38 @@ select.cell { padding-right: 2px; }
   .result-table th, .result-table td { padding: 7px 8px; }
   .result-table td.name { min-width: 150px; }
 }
+
+/* 검색 개선: 기억하기, 칩, 인터넷 가격 */
+.data-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.remember { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: .86rem; }
+.remember input { width: 18px; height: 18px; }
+.search-row { display: flex; gap: 8px; }
+.search-row .search-box { flex: 1; min-width: 0; }
+.web-btn { white-space: nowrap; background: #03c75a; border-color: #03c75a; color: #fff; }
+.web-btn:hover:not(:disabled) { border-color: #02a94c; background: #02a94c; }
+.web-menu { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.web-title { margin: 0 0 8px; font-weight: 700; font-size: .92rem; }
+.web-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.web-link {
+  display: inline-block; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); text-decoration: none; font-size: .84rem; font-weight: 600;
+}
+.web-link:hover { border-color: var(--primary); color: var(--primary); }
+.detail .web-links { gap: 4px; }
+.detail .web-link { padding: 4px 8px; font-size: .78rem; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.chips-label { font-size: .78rem; color: var(--muted); margin-right: 2px; width: 100%; }
+.chips-more { font-size: .78rem; color: var(--muted); }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--text); font: inherit; font-size: .82rem; cursor: pointer;
+}
+.chip:hover { border-color: var(--primary); }
+.chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-price { color: var(--primary); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chips.similar .chip { border-style: dashed; }
+@media (max-width: 600px) {
+  .search-row { flex-direction: column; }
+  .web-btn { width: 100%; }
+}

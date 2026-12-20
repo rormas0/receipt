@@ -21,16 +21,24 @@
       <div class="data-row">
         <span id="data-status" class="status-text" role="status">데이터를 불러오는 중…</span>
         <input id="xlsx-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
-        <button id="open-btn" type="button" class="btn small">엑셀 파일 열기</button>
+        <span class="data-btns">
+          <button id="open-btn" type="button" class="btn small">엑셀 파일 열기</button>
+          <button id="forget-btn" type="button" class="btn ghost danger small" hidden>이 기기에서 지우기</button>
+        </span>
       </div>
-      <p class="hint">직접 연 파일은 이 브라우저 안에서만 읽고, 어디에도 전송하거나 저장하지 않아요.</p>
+      <label class="remember"><input id="remember" type="checkbox" checked> 연 파일을 이 기기에 기억하기 (다음부터 자동으로 불러와요)</label>
+      <p class="hint">직접 연 파일은 이 브라우저 안에서만 읽어요. 서버나 깃허브로는 전송하지 않고, 기억하기를 켜면 이 기기의 브라우저에만 저장돼요.</p>
     </section>
 
     <section class="card" aria-label="검색 조건">
-      <label class="search-box">
-        <span class="sr-only">품목명 검색</span>
-        <input id="q" type="search" placeholder="품목명 검색 (예: 빼빼로, 서울우유 2.3)" autocomplete="off" enterkeyhint="search">
-      </label>
+      <div class="search-row">
+        <label class="search-box">
+          <span class="sr-only">품목명 검색</span>
+          <input id="q" type="search" placeholder="품목명 검색 (예: 우유, 빼빼로, ㅂㄴㄴ)" autocomplete="off" enterkeyhint="search">
+        </label>
+        <button id="web-btn" type="button" class="btn web-btn" aria-haspopup="true" aria-expanded="false">인터넷 가격 검색</button>
+      </div>
+      <div id="web-menu" class="web-menu" hidden></div>
       <div class="filters">
         <label>카테고리
           <select id="cat">
@@ -50,6 +58,8 @@
     <section class="card" aria-label="검색 결과">
       <p id="summary" class="summary" role="status"></p>
       <p id="price-change" class="price-change" hidden></p>
+      <div id="name-chips" class="chips" hidden></div>
+      <div id="similar-chips" class="chips similar" hidden></div>
       <div class="table-wrap result-wrap">
         <table class="result-table" id="result-table">
           <thead>
